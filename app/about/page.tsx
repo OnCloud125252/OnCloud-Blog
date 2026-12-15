@@ -60,7 +60,7 @@ export default function AboutPage() {
         <ul className="mt-5 flex flex-col gap-3.5">
           {experience.map((entry) => (
             <li
-              key={entry.company}
+              key={`${entry.company}-${entry.period}`}
               className="rounded-2xl border bg-card p-6 sm:p-7"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
