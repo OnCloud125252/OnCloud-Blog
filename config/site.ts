@@ -28,7 +28,7 @@ export const siteConfig = {
   ogImage: { width: 900, height: 400 },
 
   links: {
-    email: "oncloud@lazco.dev",
+    email: "mailto:oncloud@lazco.dev",
     github: "https://github.com/OnCloud125252",
     facebook: "https://www.facebook.com/oncloud125252",
     instagram: "https://instagram.com/oncloud125252",
