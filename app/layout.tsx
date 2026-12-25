@@ -43,7 +43,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-pt-14">
+    // The font variables go on <html>, because the Tailwind theme reads them
+    // at :root, for example for the default mono font of code blocks.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(
+        "scroll-pt-14",
+        schibstedGrotesk.variable,
+        mulish.variable,
+        jetbrainsMono.variable,
+      )}
+    >
       <head>
         {process.env.NODE_ENV === "development" && (
           <Script
@@ -53,14 +64,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          schibstedGrotesk.variable,
-          mulish.variable,
-          jetbrainsMono.variable,
-        )}
-      >
+      <body className="min-h-screen bg-background font-sans antialiased">
         <Providers>
           <div className="relative flex min-h-dvh flex-col bg-background">
             <SiteHeader />
