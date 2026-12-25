@@ -1,6 +1,6 @@
 # OnCloud Blog
 
-**A personal blog and portfolio site built with Next.js 14, TypeScript, and Tailwind CSS.**
+**A personal blog and portfolio site built with Next.js 16, TypeScript, and Tailwind CSS.**
 
 ## Table of Contents
 
@@ -117,4 +117,4 @@ bun check
 bun check --fix
 ```
 
-Requires [Bun](https://bun.sh/) and [Node.js](https://nodejs.org/) 18+.
+Requires [Bun](https://bun.sh/) and [Node.js](https://nodejs.org/) 24.

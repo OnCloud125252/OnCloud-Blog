@@ -13,15 +13,16 @@ import {
 } from "@/lib/utils";
 
 interface TagPageProps {
-  params: {
+  params: Promise<{
     tag: string;
-  };
+  }>;
 }
 
 export async function generateMetadata({
   params,
 }: TagPageProps): Promise<Metadata> {
-  const title = getTagFromSlug(posts, params.tag) ?? params.tag;
+  const { tag } = await params;
+  const title = getTagFromSlug(posts, tag) ?? tag;
   return {
     title,
     description: `Posts on the topic of ${title}`,
@@ -33,8 +34,8 @@ export function generateStaticParams() {
   return Object.keys(tags).map((tag) => ({ tag: slug(tag) }));
 }
 
-export default function TagPage({ params }: TagPageProps) {
-  const { tag } = params;
+export default async function TagPage({ params }: TagPageProps) {
+  const { tag } = await params;
   const realTag = getTagFromSlug(posts, tag);
   const title = realTag ?? tag.split("-").join(" ");
 
@@ -50,16 +51,16 @@ export default function TagPage({ params }: TagPageProps) {
       <header>
         <Link
           href="/tags"
-          className="font-semibold text-primary text-sm transition-colors hover:text-foreground"
+          className="text-sm font-semibold text-primary transition-colors hover:text-foreground"
         >
           ← All tags
         </Link>
         <div className="mt-4 flex items-center gap-3">
-          <h1 className="font-bold font-display text-4xl capitalize tracking-tight">
+          <h1 className="font-display text-4xl font-bold tracking-tight capitalize">
             {title}
           </h1>
           {categoryLabel && (
-            <span className="rounded-full bg-muted px-2.5 py-1 font-mono text-[0.65rem] text-muted-foreground uppercase tracking-wider">
+            <span className="rounded-full bg-muted px-2.5 py-1 font-mono text-[0.65rem] tracking-wider text-muted-foreground uppercase">
               {categoryLabel}
             </span>
           )}

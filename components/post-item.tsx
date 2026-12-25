@@ -47,11 +47,11 @@ export function PostItem({ slug, title, description, date }: PostItemProps) {
         >
           {formatDate(date)}
         </time>
-        <h2 className="mt-2 font-display font-medium text-xl tracking-tight transition-colors group-hover:text-primary">
+        <h2 className="mt-2 font-display text-xl font-medium tracking-tight transition-colors group-hover:text-primary">
           {title}
         </h2>
         {description && (
-          <p className="mt-2 line-clamp-2 text-muted-foreground text-sm leading-relaxed">
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
             {description}
           </p>
         )}

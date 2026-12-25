@@ -12,8 +12,8 @@ const SOCIAL_LABELS: Record<keyof typeof siteConfig.links, string> = {
 export default function SiteFooter() {
   return (
     <footer className="w-full">
-      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 border-border border-t px-6 py-10">
-        <p className="text-muted-foreground text-sm">
+      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-10">
+        <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} {siteConfig.author} ·{" "}
           <a
             href={siteConfig.githubRepo}
@@ -24,7 +24,7 @@ export default function SiteFooter() {
             Source
           </a>
         </p>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground text-sm">
+        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
           {(
             Object.keys(siteConfig.links) as Array<
               keyof typeof siteConfig.links

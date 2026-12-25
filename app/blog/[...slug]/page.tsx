@@ -8,13 +8,15 @@ import { formatDate, getPublishedPosts } from "@/lib/utils";
 
 import "@/styles/mdx.css";
 
-interface PostPageProps {
-  params: {
-    slug: string[];
-  };
+interface PostParams {
+  slug: string[];
 }
 
-function getPostFromParams(params: PostPageProps["params"]) {
+interface PostPageProps {
+  params: Promise<PostParams>;
+}
+
+function getPostFromParams(params: PostParams) {
   const slug = params?.slug?.join("/");
   return posts.find((post) => post.slugAsParams === slug && post.published);
 }
@@ -22,7 +24,7 @@ function getPostFromParams(params: PostPageProps["params"]) {
 export async function generateMetadata({
   params,
 }: PostPageProps): Promise<Metadata> {
-  const post = getPostFromParams(params);
+  const post = getPostFromParams(await params);
 
   if (!post) {
     return {};
@@ -52,14 +54,14 @@ export async function generateMetadata({
   };
 }
 
-export function generateStaticParams(): PostPageProps["params"][] {
+export function generateStaticParams(): PostParams[] {
   return getPublishedPosts(posts).map((post) => ({
     slug: post.slugAsParams.split("/"),
   }));
 }
 
-export default function PostPage({ params }: PostPageProps) {
-  const post = getPostFromParams(params);
+export default async function PostPage({ params }: PostPageProps) {
+  const post = getPostFromParams(await params);
 
   if (!post) {
     notFound();
@@ -72,11 +74,11 @@ export default function PostPage({ params }: PostPageProps) {
     <article className="prose dark:prose-invert mx-auto max-w-4xl px-6 py-12">
       <h1 className="font-display tracking-tight">{post.title}</h1>
       {post.description && (
-        <p className="mt-0 mb-4 text-muted-foreground text-xl">
+        <p className="mt-0 mb-4 text-xl text-muted-foreground">
           {post.description}
         </p>
       )}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
         <time dateTime={post.date}>Published {formatDate(post.date)}</time>
         {updateDate && (
           <time dateTime={updateDate}>Updated {formatDate(updateDate)}</time>
@@ -89,7 +91,8 @@ export default function PostPage({ params }: PostPageProps) {
           ))}
         </div>
       )}
-      <hr className="my-8" />
+      {/* The prose hr margin outranks utilities in Tailwind CSS v4. */}
+      <hr className="my-8!" />
       <MDXContent code={post.body} />
     </article>
   );
