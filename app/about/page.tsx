@@ -23,7 +23,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
       <header>
-        <h1 className="font-bold font-display text-4xl tracking-tight">
+        <h1 className="font-display text-4xl font-bold tracking-tight">
           {title}
         </h1>
       </header>
@@ -34,12 +34,12 @@ export default function AboutPage() {
           <AvatarFallback>{avatar.fallback}</AvatarFallback>
         </Avatar>
         <div>
-          <h2 className="font-display font-medium text-2xl tracking-tight">
+          <h2 className="font-display text-2xl font-medium tracking-tight">
             {name}
           </h2>
-          <p className="mt-1 text-muted-foreground text-sm">{aka}</p>
-          <p className="mt-2 text-muted-foreground text-sm">{work}</p>
-          <p className="mt-1 text-muted-foreground text-sm">
+          <p className="mt-1 text-sm text-muted-foreground">{aka}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{work}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
             {education} · {location}
           </p>
         </div>
@@ -47,14 +47,14 @@ export default function AboutPage() {
 
       <section className="mt-10 space-y-4">
         {detail?.map((line) => (
-          <p className="text-muted-foreground leading-relaxed" key={line}>
+          <p className="leading-relaxed text-muted-foreground" key={line}>
             {line}
           </p>
         ))}
       </section>
 
       <section className="mt-14">
-        <h2 className="font-bold font-display text-lg tracking-tight">
+        <h2 className="font-display text-lg font-bold tracking-tight">
           Experience
         </h2>
         <ul className="mt-5 flex flex-col gap-3.5">
@@ -64,17 +64,17 @@ export default function AboutPage() {
               className="rounded-2xl border bg-card p-6 sm:p-7"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="font-display font-medium text-lg tracking-tight">
+                <h3 className="font-display text-lg font-medium tracking-tight">
                   {entry.company}
                 </h3>
                 <span className="font-mono text-[0.7rem] text-muted-foreground uppercase">
                   {entry.period}
                 </span>
               </div>
-              <p className="mt-1 font-medium text-primary text-sm">
+              <p className="mt-1 text-sm font-medium text-primary">
                 {entry.role}
               </p>
-              <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {entry.summary}
               </p>
             </li>

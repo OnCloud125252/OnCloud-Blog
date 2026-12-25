@@ -15,9 +15,9 @@ function NavLink({ href, children, isActive }: NavLinkProps) {
     <Link
       href={href}
       className={cn(
-        "rounded-full px-3.5 py-1.5 font-medium text-sm transition-colors",
+        "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
         isActive
-          ? "bg-card text-foreground shadow-sm"
+          ? "bg-card text-foreground shadow-xs"
           : "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >
@@ -33,7 +33,7 @@ export function MainNav() {
     <nav className="flex items-center gap-1">
       <Link
         href="/"
-        className="mr-3 font-bold font-display text-base tracking-tight"
+        className="mr-3 font-display text-base font-bold tracking-tight"
       >
         OnCloud
       </Link>

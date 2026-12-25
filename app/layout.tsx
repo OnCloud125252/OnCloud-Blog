@@ -11,17 +11,17 @@ import Script from "next/script";
 
 const schibstedGrotesk = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-schibsted-grotesk",
 });
 
 const mulish = Mulish({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-mulish",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
 });
 
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-pt-[3.5rem]">
+    <html lang="en" className="scroll-pt-14">
       <head>
         {process.env.NODE_ENV === "development" && (
           <Script

@@ -1,12 +1,10 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 import { siteConfig } from "@/config/site";
 
-export const runtime = "edge";
-
-const interBold = fetch(
-  new URL("../../../assets/fonts/Inter-Bold.ttf", import.meta.url),
-).then((res) => res.arrayBuffer());
+const interBold = readFile(join(process.cwd(), "assets/fonts/Inter-Bold.ttf"));
 
 export async function GET(req: NextRequest) {
   const fontBold = await interBold;
