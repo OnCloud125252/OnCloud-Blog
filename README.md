@@ -1,6 +1,6 @@
 # OnCloud Blog
 
-**A personal blog and portfolio site built with Next.js 14, TypeScript, and Tailwind CSS.**
+**A personal blog and portfolio site built with Next.js 16, TypeScript, and Tailwind CSS.**
 
 ## Table of Contents
 

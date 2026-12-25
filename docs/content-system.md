@@ -40,11 +40,12 @@ Defined in `velite.config.ts`:
 - **Output assets:** `public/static/` (naming pattern: `[name]-[hash:6].[ext]`)
 - **Collection:** `posts` matching `blog/**/*.mdx`
 
-### Webpack Integration
+### Next.js Integration
 
-`next.config.mjs` contains a `VeliteWebpackPlugin` class that hooks into `compiler.hooks.beforeCompile`:
+`next.config.mjs` starts Velite with top-level `await`, before Next.js loads the pages.
+Next.js builds with Turbopack, which does not run webpack plugins, so Velite does not use one.
 
-- Runs once per compilation (guarded by a static `started` flag)
+- Runs once per `next dev` or `next build` (guarded by the `VELITE_STARTED` environment variable)
 - **Dev mode:** `watch: true`, `clean: false` — watches for file changes
 - **Production:** `watch: false`, `clean: true` — single clean build
 
