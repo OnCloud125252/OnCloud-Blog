@@ -61,7 +61,6 @@ export const siteConfig = {
         technology: ["TypeScript", "Bun", "MCP"],
         description:
           "Manage Lazco Cloud resources from a terminal, a script, or an AI agent. Includes a local MCP server, and is published on npm as @lazco/cli.",
-        link: "https://www.npmjs.com/package/@lazco/cli",
         github: "https://github.com/Lazco-Corporation/cloud-cli",
         status: "active",
       },
@@ -86,7 +85,6 @@ export const siteConfig = {
         technology: ["TypeScript", "pi"],
         description:
           "An extension for the pi coding agent: /side and /btw open a side chat beside the main thread, with its own tools, model, and approvals.",
-        link: "https://www.npmjs.com/package/@lazco/pi-side-chat",
         github: "https://github.com/Lazco-Corporation/pi-side-chat",
         status: "active",
       },
@@ -95,7 +93,6 @@ export const siteConfig = {
         technology: ["TypeScript", "pi"],
         description:
           "An extension for the pi coding agent: a model picker that shows context size, price, thinking level, and key state, with starred models in your order.",
-        link: "https://www.npmjs.com/package/@lazco/pi-rich-model-selector",
         github: "https://github.com/Lazco-Corporation/pi-rich-model-selector",
         status: "active",
       },
@@ -167,7 +164,6 @@ export const siteConfig = {
         technology: ["TypeScript", "npm"],
         description:
           "A type-safe TypeScript client for the VirtFusion API, published on npm as @lazco/virtfusion.",
-        link: "https://www.npmjs.com/package/@lazco/virtfusion",
         github: "https://github.com/Lazco-Corporation/VirtFusion",
         status: "done",
       },
