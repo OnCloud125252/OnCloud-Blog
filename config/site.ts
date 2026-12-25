@@ -222,34 +222,34 @@ export const siteConfig = {
     name: "Alex Liao",
     location: "Taiwan",
     aka: "OnCloud, 上雲",
-    work: "Chief Technology Officer @ Lazco",
+    work: "Co-Founder & CTO @ Lazco",
     education: "Electrical Engineering @ Tamkang University",
     detail: [
       "Greetings 👋",
       "I'm Alex, a platform and full-stack engineer. I work on cloud infrastructure, containerized deployment, and platform reliability. Right now I lead technology at Lazco, a Taiwan cloud provider that runs its own network (AS131630) and its own cloud platform, Lazco Cloud.",
-      "This is my second time as Lazco's CTO. In the first, from 2022 to 2026, I built Lazco Cloud end to end: the backend, the usage metering and billing engine, and the physical infrastructure across two server rooms. Between the two, I was a platform engineer intern at Zeabur, a cloud PaaS, where I worked on database backup/restore and multi-cloud server provisioning with Go and Kubernetes. I also co-founded PickTrip, an AI travel-planning startup that reached the top 5% of a Y Combinator batch.",
+      "This is my second time as Lazco's CTO. In the first, from 2023 to 2026, I built Lazco Cloud end to end: the backend, the usage metering and billing engine, and the physical infrastructure across two server rooms. Between the two, I was a junior platform engineer at Zeabur, a cloud PaaS, where I worked on database backup/restore and multi-cloud server provisioning with Go and Kubernetes. I also co-founded PickTrip, an AI travel-planning startup that reached the top 5% of a Y Combinator batch.",
       "I like tracing problems from user reports down to root cause, then turning the fix into docs, rules, and automation so it doesn't happen twice. Lately that means tools for coding agents: open-source extensions for the pi coding agent, plus the skills and rules I use every day.",
       "I also teach: backend courses at NTU's iOS app development club, programming and security communities at Mingdao High School, and AI courses at hackathon camps. Sharing what I learn is a big part of why this blog exists.",
     ],
     experience: [
       {
         company: "Lazco",
-        role: "Chief Technology Officer",
+        role: "Co-Founder & CTO",
         period: "Jul 2026 – Present",
         summary:
           "Lead technology for Lazco Cloud and Lazco's network (AS131630). Run the platform on Kubernetes, and ship the Lazco Cloud CLI and MCP server so customers and AI agents can manage their cloud resources from a terminal.",
       },
       {
         company: "Zeabur",
-        role: "Platform Engineer Intern",
-        period: "Apr 2026 – Jun 2026",
+        role: "Junior Platform Engineer",
+        period: "Mar 2026 – Jun 2026",
         summary:
           "Database backup/restore and volume clone features, multi-cloud server provisioning with cloud-init, and security response on a cloud PaaS. Go, Kubernetes, GitOps.",
       },
       {
         company: "Lazco",
-        role: "Chief Technology Officer",
-        period: "Nov 2022 – Mar 2026",
+        role: "Co-Founder & CTO",
+        period: "Feb 2023 – Mar 2026",
         summary:
           "Led technology in Lazco's early years, from the first VPS tooling to internal products. Built Lazco Cloud, a VPS rental platform: backend and billing engine, Proxmox VE virtualization, and physical infrastructure across two server rooms with 99.8%+ SLA.",
       },
@@ -263,9 +263,9 @@ export const siteConfig = {
       {
         company: "Mingdao SIG 2.0",
         role: "Technical Director & Full-stack Engineer",
-        period: "2023 – 2025",
+        period: "2023 – Present",
         summary:
-          "Campus community platform serving 1,000+ students and teachers. TypeScript + Express + MongoDB backend with a two-node HA deployment that held 100% uptime for 6 months.",
+          "Campus community platform with more than 2,000 registered accounts. TypeScript + Express + MongoDB backend with a two-node HA deployment that held 100% uptime for 6 months.",
       },
       {
         company: "Freelance",
