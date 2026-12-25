@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**OnCloud Blog** — A personal blog and portfolio site built with Next.js 14 (App Router), TypeScript, and Tailwind CSS. Content is authored in MDX and processed by Velite at build time.
+**OnCloud Blog** — A personal blog and portfolio site built with Next.js 16 (App Router), TypeScript, and Tailwind CSS v4. Content is authored in MDX and processed by Velite at build time.
 
 - **Live site:** https://on-cloud.tw
 - **Repository:** https://github.com/OnCloud125252/OnCloud-Blog
@@ -15,16 +15,16 @@
 | `bun dev` | Start development server |
 | `bun run build` | Production build (includes Velite content processing) |
 | `bun start` | Start production server |
-| `bun lint` | Run Next.js linter |
-| `bun lintfix` | Auto-fix lint issues |
+| `bun run check` | Run Biome lint and format checks |
+| `bun run check:fix` | Auto-fix safe lint and format issues |
 
 **Package manager:** bun (specified in `package.json`). Do not use npm, yarn, or pnpm.
 
 ## Tech Stack
 
-- **Framework:** Next.js 14.1.2 (App Router)
+- **Framework:** Next.js 16 (App Router, Turbopack)
 - **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS + shadcn/ui (Radix UI primitives)
+- **Styling:** Tailwind CSS v4 + shadcn/ui (Radix UI primitives). The Tailwind configuration lives in `app/globals.css`. There is no `tailwind.config.ts`.
 - **Content:** MDX via [Velite](https://velite.js.org/) (content CMS at build time)
 - **Linter/Formatter:** Biome (`biome.json` at root)
 - **Dark mode:** next-themes
@@ -75,7 +75,7 @@ public/               # Static assets
 
 ### Content System (Velite)
 
-Blog posts live in `content/blog/**/*.mdx`. Velite processes them during build via a custom webpack plugin in `next.config.mjs`.
+Blog posts live in `content/blog/**/*.mdx`. `next.config.mjs` runs Velite before Next.js loads the pages, because Turbopack does not run webpack plugins.
 
 **Post schema fields:** `slug`, `title` (max 99 chars), `description` (optional), `date` (ISO), `update` (optional ISO), `published` (boolean), `tags` (string array), `body` (MDX).
 
@@ -124,3 +124,21 @@ Biome handles both linting and formatting. Run formatting checks via the Biome C
 ## Testing
 
 No test framework is currently configured. Run `bun run build` to verify the project compiles correctly.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
