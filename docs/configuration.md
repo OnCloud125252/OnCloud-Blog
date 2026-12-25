@@ -104,7 +104,7 @@ What happens during `bun run build`:
 
 ## OG Image Generation
 
-`app/api/og/route.tsx` generates dynamic Open Graph images with `ImageResponse` on the Node.js runtime. It reads the font from `assets/fonts/Inter-Bold.ttf`. Used automatically by the metadata system for blog posts and pages.
+`app/api/og/route.tsx` generates dynamic Open Graph images with `ImageResponse` on the Node.js runtime. It reads the font from `assets/fonts/Inter-Bold.ttf`. Blog post pages use it in their Open Graph and Twitter metadata.
 
 ## Site Configuration
 
