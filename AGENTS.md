@@ -46,9 +46,8 @@ app/                  # Next.js App Router pages
 components/           # React components
 ├── ui/               # shadcn/ui base components
 ├── site-header.tsx   # Site header with navigation
-├── site-footer.tsx   # Site footer (dynamically imported)
+├── site-footer.tsx   # Site footer
 ├── main-nav.tsx      # Desktop navigation
-├── mobile-nav.tsx    # Mobile navigation
 ├── post-item.tsx     # Blog post card
 ├── post-list.tsx     # Blog post list component
 ├── post-skeleton.tsx # Blog post loading skeleton
@@ -70,7 +69,7 @@ public/               # Static assets
 
 ### Path Aliases (tsconfig.json)
 
-- `@/*` → project root (e.g., `@/components/ui/button`)
+- `@/*` → project root (e.g., `@/components/ui/avatar`)
 - `#site/content` → `.velite/` (generated content data)
 
 ### Content System (Velite)
@@ -116,7 +115,6 @@ Biome handles both linting and formatting. Run formatting checks via the Biome C
 ## Key Patterns
 
 - Components use default exports for page-level components and named exports for shared components
-- `SiteFooter` is dynamically imported in the layout for performance
 - The project list in `config/site.ts` uses a status system: `active`, `developing`, `done`, `paused`, `deprecated`, `outdated`
 - Tags are organized into categories in `config/tags.ts` (e.g., "技術", "作業系統", "工具")
 - shadcn/ui components live in `components/ui/` and follow the shadcn convention (copy-paste, not library import)
