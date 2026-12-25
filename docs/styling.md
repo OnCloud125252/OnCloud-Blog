@@ -4,26 +4,38 @@ Tailwind CSS utility-first approach. All theme colors use CSS custom properties 
 
 ## Tailwind Configuration
 
-Defined in `tailwind.config.ts`:
+Tailwind CSS v4 reads its configuration from `app/globals.css`. There is no `tailwind.config.ts`.
 
-| Setting | Value |
+| Setting | Where |
 |---------|-------|
-| Dark mode | `class` strategy (toggles `.dark` on `<html>`) |
-| Container | Centered, `2rem` padding, max `1400px` at `2xl` |
-| Font | `var(--font-sans)` — Inter, loaded via `next/font/google` in `app/layout.tsx` |
+| Dark mode | `@custom-variant dark (&:is(.dark *))`, so `dark:` applies under `.dark` on `<html>` |
+| Theme tokens | `@theme inline` block: fonts, colors, and the `fade-in-up` animation |
+| Plugins | `@plugin "@tailwindcss/typography"` |
 
-### Content Paths
+Tailwind finds class names in the project files on its own, so there is no content path list.
 
-```
-./pages/**/*.{ts,tsx}
-./components/**/*.{ts,tsx}
-./app/**/*.{ts,tsx}
-./src/**/*.{ts,tsx}
-```
+### Fonts
+
+`app/layout.tsx` loads three fonts with `next/font/google` and sets one CSS variable for each.
+The `@theme inline` block maps them to the font utilities.
+
+| Utility | Font | `next/font` variable |
+|---------|------|----------------------|
+| `font-sans` | Mulish | `--font-mulish` |
+| `font-display` | Schibsted Grotesk | `--font-schibsted-grotesk` |
+| `font-mono` | JetBrains Mono | `--font-jetbrains-mono` |
+
+The `next/font` variables must not use the names `--font-sans`, `--font-display`, or `--font-mono`.
+Tailwind defines those names, and the same name on both sides makes a self-reference that drops the font.
+
+### Stylesheets outside `globals.css`
+
+A stylesheet that uses `@apply`, such as `styles/mdx.css`, starts with `@reference "../app/globals.css";`.
+Without it, Tailwind does not know the theme tokens in that file.
 
 ## Color System
 
-Colors are defined as CSS custom properties in `app/globals.css` and consumed in `tailwind.config.ts` via `hsl(var(--...))`:
+Colors are defined as CSS custom properties in `app/globals.css` and mapped to Tailwind colors in the `@theme inline` block via `hsl(var(--...))`:
 
 | Token | Tailwind Class | Usage |
 |-------|---------------|-------|
@@ -50,7 +62,7 @@ Three layers make dark mode work:
 
 1. **`next-themes`** — manages the theme state (`light`/`dark`/`system`), persists preference to localStorage
 2. **`ThemeProvider`** (`providers.tsx`) — wraps the app with `attribute="class"` so it toggles `.dark` on `<html>`
-3. **Tailwind `darkMode: ["class"]`** — enables `dark:` variant utilities that activate when `.dark` is present
+3. **Tailwind `@custom-variant dark`** — enables `dark:` variant utilities that activate when `.dark` is present
 
 The `ModeToggle` component (`mode-toggle.tsx`) renders a dropdown with light/dark/system options.
 
@@ -80,16 +92,17 @@ Used throughout all components for conditional class composition:
 
 | Plugin | Purpose |
 |--------|---------|
-| `tailwindcss-animate` | Animation utilities used by shadcn/ui components |
 | `@tailwindcss/typography` | `prose` class for rendering MDX blog content with readable typography |
+
+In Tailwind CSS v4, the `prose` styles sit in the same layer as the utilities.
+A `prose` rule can win over a utility on the same element, so `app/blog/[...slug]/page.tsx` uses `my-8!` on its `<hr>`.
 
 ## Custom Animations
 
-Accordion keyframes defined in `tailwind.config.ts`:
+The `@theme inline` block in `app/globals.css` defines one animation:
 
-| Animation | Duration | Easing |
-|-----------|----------|--------|
-| `accordion-down` | 0.2s | ease-out |
-| `accordion-up` | 0.2s | ease-out |
+| Utility | Duration | Easing |
+|---------|----------|--------|
+| `animate-fade-in-up` | 0.4s | ease-out |
 
-Both animate the `height` property using `--radix-accordion-content-height` for smooth expand/collapse.
+It fades an element in and moves it up by 8px.

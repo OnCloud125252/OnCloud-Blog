@@ -30,12 +30,12 @@ export function ProjectList({ projects }: ProjectListProps) {
             className="rounded-2xl border bg-card p-6 transition-shadow duration-200 hover:shadow-[0_4px_16px_rgb(0_0_0/0.06)] sm:p-7"
           >
             <div className="flex items-center justify-between gap-4">
-              <h2 className="font-display font-medium text-xl tracking-tight">
+              <h2 className="font-display text-xl font-medium tracking-tight">
                 {name}
               </h2>
               <span
                 className={cn(
-                  "shrink-0 rounded-full px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider",
+                  "shrink-0 rounded-full px-2.5 py-1 font-mono text-[0.65rem] tracking-wider uppercase",
                   STATUS_STYLES[status],
                 )}
               >
@@ -43,14 +43,14 @@ export function ProjectList({ projects }: ProjectListProps) {
               </span>
             </div>
             {technology.length > 0 && (
-              <p className="mt-1.5 font-mono text-muted-foreground text-xs">
+              <p className="mt-1.5 font-mono text-xs text-muted-foreground">
                 {technology.join(" · ")}
               </p>
             )}
-            <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
-            <div className="mt-4 flex gap-4 font-medium text-sm">
+            <div className="mt-4 flex gap-4 text-sm font-medium">
               {github && (
                 <a
                   href={github}

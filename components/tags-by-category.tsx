@@ -14,7 +14,7 @@ interface TagGroupProps {
 function TagGroup({ label, tags }: TagGroupProps) {
   return (
     <section className="rounded-2xl border bg-card p-6 sm:p-7">
-      <h2 className="font-display font-medium text-base tracking-tight">
+      <h2 className="font-display text-base font-medium tracking-tight">
         {label}
       </h2>
       <div className="mt-4 flex flex-wrap gap-2">

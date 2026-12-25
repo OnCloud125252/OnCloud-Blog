@@ -20,7 +20,7 @@ export default function TagsPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
       <header>
-        <h1 className="font-bold font-display text-4xl tracking-tight">
+        <h1 className="font-display text-4xl font-bold tracking-tight">
           {siteConfig.tags.title}
         </h1>
       </header>
