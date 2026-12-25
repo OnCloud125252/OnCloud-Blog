@@ -42,10 +42,11 @@ Defined in `velite.config.ts`:
 
 ### Next.js Integration
 
-`next.config.mjs` starts Velite with top-level `await`, before Next.js loads the pages.
+`next.config.mjs` exports an async config function that starts Velite before Next.js loads the pages.
 Next.js builds with Turbopack, which does not run webpack plugins, so Velite does not use one.
 
-- Runs once per `next dev` or `next build` (guarded by the `VELITE_STARTED` environment variable)
+- Runs in the `phase-development-server` and `phase-production-build` phases. `next dev` loads the config in a child process whose `argv` has no `dev`, so the config checks the phase, not `argv`.
+- Runs once per process (guarded by the `VELITE_STARTED` environment variable)
 - **Dev mode:** `watch: true`, `clean: false` — watches for file changes
 - **Production:** `watch: false`, `clean: true` — single clean build
 
