@@ -47,6 +47,7 @@ export default function RootLayout({
     // at :root, for example for the default mono font of code blocks.
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
         "scroll-pt-14",
         schibstedGrotesk.variable,
