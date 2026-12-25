@@ -1,3 +1,5 @@
+@reference "../app/globals.css";
+
 /* Code block figure */
 [data-rehype-pretty-code-figure] pre {
   @apply px-0 border border-border;
@@ -6,9 +8,8 @@
 
 /* Inline code */
 span[data-rehype-pretty-code-figure] > code {
-  @apply inline !bg-muted !text-foreground;
+  @apply inline bg-muted! text-foreground! font-mono;
   border-radius: 6px;
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-size: 0.9em;
   font-weight: normal;
   overflow-wrap: break-word;
@@ -27,7 +28,7 @@ span[data-rehype-pretty-code-figure] > code::after {
 
 /* Code block content */
 [data-rehype-pretty-code-figure] code {
-  @apply text-sm !leading-7 md:text-base border-0 p-0;
+  @apply text-sm leading-7! md:text-base border-0 p-0;
 }
 
 /* Line numbers */
@@ -62,7 +63,7 @@ span[data-rehype-pretty-code-figure] > code::after {
 
 /* Prose headings */
 .prose :where(h1, h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  font-family: var(--font-display);
+  @apply font-display;
   font-weight: 500;
 }
 

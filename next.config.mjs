@@ -1,31 +1,22 @@
-import { build } from "velite";
+import {
+  PHASE_DEVELOPMENT_SERVER,
+  PHASE_PRODUCTION_BUILD,
+} from "next/constants.js";
 
-/** @type {import('next').NextConfig} */
-export default {
-  webpack: (config) => {
-    config.plugins.push(new VeliteWebpackPlugin());
-    return config;
-  },
-};
-
-class VeliteWebpackPlugin {
-  // Next.js runs three compilers concurrently (client, server-nodejs, edge).
-  // A shared promise makes every compiler await the same build, so none start
-  // resolving `#site/content` before `.velite` is written.
-  /** @type {Promise<unknown> | null} */
-  static buildPromise = null;
-  constructor(/** @type {import('velite').Options} */ options = {}) {
-    this.options = options;
+// Turbopack ignores webpack plugins, so Velite starts here instead. `next dev`
+// loads this file in a child process whose argv has no "dev", so the phase,
+// not argv, tells the dev server from the build. The env flag keeps Velite to
+// one run when Next.js loads the config more than once in a process.
+/** @type {(phase: string) => Promise<import('next').NextConfig>} */
+export default async function config(phase) {
+  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
+  if (
+    (isDev || phase === PHASE_PRODUCTION_BUILD) &&
+    !process.env.VELITE_STARTED
+  ) {
+    process.env.VELITE_STARTED = "1";
+    const { build } = await import("velite");
+    await build({ watch: isDev, clean: !isDev });
   }
-  apply(/** @type {import('webpack').Compiler} */ compiler) {
-    compiler.hooks.beforeCompile.tapPromise("VeliteWebpackPlugin", async () => {
-      if (!VeliteWebpackPlugin.buildPromise) {
-        const dev = compiler.options.mode === "development";
-        this.options.watch = this.options.watch ?? dev;
-        this.options.clean = this.options.clean ?? !dev;
-        VeliteWebpackPlugin.buildPromise = build(this.options);
-      }
-      await VeliteWebpackPlugin.buildPromise;
-    });
-  }
+  return {};
 }

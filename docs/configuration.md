@@ -9,7 +9,7 @@
 | Command | Script | Description |
 |---------|--------|-------------|
 | `bun dev` | `next dev` | Start development server |
-| `bun run build` | `next build` | Production build (triggers Velite via webpack plugin) |
+| `bun run build` | `next build` | Production build (starts Velite from `next.config.mjs` first) |
 | `bun start` | `next start` | Start production server |
 | `bun check` | `biome check` | Run Biome linting and formatting checks |
 | `bun check:fix` | `biome check --fix` | Auto-fix safe lint/format issues |
@@ -26,7 +26,7 @@ Configured in `tsconfig.json`:
 | Strict mode | `true` |
 | Module | `esnext` |
 | Module resolution | `bundler` |
-| JSX | `preserve` (handled by Next.js) |
+| JSX | `react-jsx` (set by Next.js) |
 | Incremental | `true` |
 
 ### Path Aliases
@@ -89,15 +89,14 @@ Excludes: `node_modules`, `.next`, `dist`, `build`, `**/generated`, `prisma/migr
 
 Defined in `next.config.mjs`:
 
-- **Velite integration:** Custom `VeliteWebpackPlugin` hooks into `compiler.hooks.beforeCompile` (see [Content System](./content-system.md))
-- **Remote images:** `github-readme-stats.on-cloud.eu.org` allowed via `images.remotePatterns`
+- **Velite integration:** `next.config.mjs` runs Velite before Next.js loads the pages (see [Content System](./content-system.md))
 
 ## Build Pipeline
 
 What happens during `bun run build`:
 
-1. Next.js starts webpack compilation
-2. `VeliteWebpackPlugin.beforeCompile` fires → runs `velite build`
+1. Next.js loads `next.config.mjs`
+2. The config runs `velite build` and waits for it
 3. Velite reads `content/blog/**/*.mdx`, processes through the rehype pipeline
 4. Output written to `.velite/` (typed data) and `public/static/` (assets)
 5. Next.js compiles pages, importing content from `.velite/` via `#site/content`
@@ -105,7 +104,7 @@ What happens during `bun run build`:
 
 ## OG Image Generation
 
-`app/api/og/route.tsx` generates dynamic Open Graph images using Next.js Edge Runtime `ImageResponse`. Used automatically by the metadata system for blog posts and pages.
+`app/api/og/route.tsx` generates dynamic Open Graph images with `ImageResponse` on the Node.js runtime. It reads the font from `assets/fonts/Inter-Bold.ttf`. Blog post pages use it in their Open Graph and Twitter metadata.
 
 ## Site Configuration
 

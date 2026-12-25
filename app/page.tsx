@@ -11,26 +11,26 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-4xl px-6">
       <section className="pt-16 pb-16 sm:pt-24">
-        <h1 className="font-bold font-display text-4xl tracking-tight sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           {title}
         </h1>
-        <p className="mt-6 max-w-prose text-lg text-muted-foreground leading-relaxed">
+        <p className="mt-6 max-w-prose text-lg leading-relaxed text-muted-foreground">
           {description}
         </p>
-        <p className="mt-7 flex items-center gap-2 text-muted-foreground text-sm">
+        <p className="mt-7 flex items-center gap-2 text-sm text-muted-foreground">
           <span className="h-2 w-2 rounded-full bg-emerald-400" />
           {status}
         </p>
         <div className="mt-10 flex gap-3">
           <Link
             href="/blog"
-            className="rounded-full bg-foreground px-5 py-2.5 font-semibold text-background text-sm transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             Read the blog
           </Link>
           <Link
             href="/project"
-            className="rounded-full border bg-card px-5 py-2.5 font-semibold text-foreground text-sm transition-colors hover:border-muted-foreground/40"
+            className="rounded-full border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-muted-foreground/40"
           >
             View projects
           </Link>
@@ -38,14 +38,14 @@ export default function Home() {
       </section>
 
       <section className="pb-24">
-        <h2 className="pb-4 font-bold font-display text-lg tracking-tight">
+        <h2 className="pb-4 font-display text-lg font-bold tracking-tight">
           Recent posts
         </h2>
         <PostItems posts={latestPosts} />
         <div className="mt-6 text-center">
           <Link
             href="/blog"
-            className="font-semibold text-primary text-sm transition-colors hover:text-foreground"
+            className="text-sm font-semibold text-primary transition-colors hover:text-foreground"
           >
             View all posts →
           </Link>
