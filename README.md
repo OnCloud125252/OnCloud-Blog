@@ -117,4 +117,4 @@ bun check
 bun check --fix
 ```
 
-Requires [Bun](https://bun.sh/) and [Node.js](https://nodejs.org/) 18+.
+Requires [Bun](https://bun.sh/) and [Node.js](https://nodejs.org/) 24.
