@@ -49,14 +49,6 @@ export const siteConfig = {
     description: "Some of my projects that I'm working on",
     projects: [
       {
-        name: "dotagents",
-        technology: ["Claude Code", "Shell script"],
-        description:
-          "An extension toolkit for Claude Code: 26 slash commands covering git workflows, PR automation, worktree management, and Linear integration, plus 19 skills, 5 hooks, a custom status line, and a catalog-style selective installer.",
-        github: "https://github.com/OnCloud125252/dotagents",
-        status: "active",
-      },
-      {
         name: "Lazco Cloud",
         technology: ["Bun", "Elysia", "PostgreSQL", "Next.js", "Proxmox VE"],
         description:
@@ -65,20 +57,69 @@ export const siteConfig = {
         status: "active",
       },
       {
-        name: "CustomRC",
-        technology: ["Bash", "Zsh"],
+        name: "Lazco Cloud CLI",
+        technology: ["TypeScript", "Bun", "MCP"],
         description:
-          "A shell configuration framework that merges modules into a monolithic cache with mtime-based rebuilds and cached tool initialization, bringing typical startup down to ~20–50ms. Around 3,000 lines of shell, MIT licensed.",
-        github: "https://github.com/OnCloud125252/CustomRC",
+          "Manage Lazco Cloud resources from a terminal, a script, or an AI agent. Includes a local MCP server, and is published on npm as @lazco/cli.",
+        link: "https://www.npmjs.com/package/@lazco/cli",
+        github: "https://github.com/Lazco-Corporation/cloud-cli",
         status: "active",
       },
       {
-        name: "NewMD",
-        technology: ["Next.js", "Express.js", "MongoDB", "PWA"],
+        name: "Lazco Pages",
+        technology: ["Next.js", "TypeScript", "Bun", "Elysia"],
         description:
-          "A beautiful & faster version of Mingdao High School's timetable website, with a primary/standby backend behind PM2. Continuously operated since 2022.",
-        link: "https://newmd.eu.org",
-        github: "https://github.com/NewMD-org",
+          "Put a static website online from a folder, a zip, or an HTML file. Part of Lazco Labs, built on Lazco Cloud.",
+        link: "https://lazco.page",
+        status: "active",
+      },
+      {
+        name: "cpa-secretguard",
+        technology: ["Go"],
+        description:
+          "A CLIProxyAPI plugin that replaces secrets in model API requests with placeholders, and restores them in responses. Coding agents can read .env files and run commands with your keys, while the real secrets stay on your machine.",
+        github: "https://github.com/OnCloud125252/cpa-secretguard",
+        status: "active",
+      },
+      {
+        name: "pi-side-chat",
+        technology: ["TypeScript", "pi"],
+        description:
+          "An extension for the pi coding agent: /side and /btw open a side chat beside the main thread, with its own tools, model, and approvals.",
+        link: "https://www.npmjs.com/package/@lazco/pi-side-chat",
+        github: "https://github.com/Lazco-Corporation/pi-side-chat",
+        status: "active",
+      },
+      {
+        name: "pi-rich-model-selector",
+        technology: ["TypeScript", "pi"],
+        description:
+          "An extension for the pi coding agent: a model picker that shows context size, price, thinking level, and key state, with starred models in your order.",
+        link: "https://www.npmjs.com/package/@lazco/pi-rich-model-selector",
+        github: "https://github.com/Lazco-Corporation/pi-rich-model-selector",
+        status: "active",
+      },
+      {
+        name: "Mingdao SIG 2.0 (MDSIG)",
+        technology: [
+          "Next.js",
+          "TailwindCSS",
+          "Express.js",
+          "MongoDB",
+          "TypeScript",
+        ],
+        description:
+          "A campus community platform for Mingdao High School with more than 2,000 registered accounts, deployed on a two-node HA architecture that held 100% uptime for 6 months.",
+        link: "https://sig.mingdao.edu.tw",
+        github: "https://github.com/MingdaoSIG",
+        status: "active",
+      },
+      {
+        name: "CustomRC",
+        technology: ["Bash", "Zsh"],
+        description:
+          "A shell configuration framework that merges modules into a monolithic cache with mtime-based rebuilds and cached tool initialization, bringing typical startup down to ~20–50ms. Around 3,000 lines of shell, AGPL-3.0 licensed.",
+        github: "https://github.com/OnCloud125252/CustomRC",
         status: "active",
       },
       {
@@ -88,6 +129,15 @@ export const siteConfig = {
         link: "https://on-cloud.tw",
         github: "https://github.com/OnCloud125252/OnCloud-Blog",
         status: "active",
+      },
+      {
+        name: "NewMD",
+        technology: ["Next.js", "Express.js", "MongoDB", "PWA"],
+        description:
+          "A beautiful & faster version of Mingdao High School's timetable website, with a primary/standby backend behind PM2. Continuously operated since 2022.",
+        link: "https://newmd.eu.org",
+        github: "https://github.com/NewMD-org",
+        status: "done",
       },
       {
         name: "LLM-JSON-Translator",
@@ -113,33 +163,19 @@ export const siteConfig = {
         status: "done",
       },
       {
-        name: "Mingdao SIG 2.0 (MDSIG)",
-        technology: [
-          "Next.js",
-          "TailwindCSS",
-          "Express.js",
-          "MongoDB",
-          "TypeScript",
-        ],
-        description:
-          "A campus community platform serving 1,000+ students and teachers of Mingdao High School, deployed on a two-node HA architecture that held 100% uptime for 6 months.",
-        link: "https://sig.mingdao.edu.tw",
-        github: "https://github.com/MingdaoSIG",
-        status: "done",
-      },
-      {
         name: "virtfusion",
         technology: ["TypeScript", "npm"],
         description:
-          "A type-safe TypeScript client for the VirtFusion API, published on npm.",
-        link: "https://www.npmjs.com/package/virtfusion",
+          "A type-safe TypeScript client for the VirtFusion API, published on npm as @lazco/virtfusion.",
+        link: "https://www.npmjs.com/package/@lazco/virtfusion",
+        github: "https://github.com/Lazco-Corporation/VirtFusion",
         status: "done",
       },
       {
         name: "Component Manager",
         technology: ["Golang", "Shell script"],
         description:
-          "Seamlessly manage and integrate your JS/TS components with ease.",
+          "A Go CLI that installs reusable JS, TS, and React components from remote repositories, and installs their dependencies with pnpm, bun, yarn, or npm.",
         github: "https://github.com/Lazco-Corporation/Component-Manager",
         status: "done",
       },
@@ -162,7 +198,7 @@ export const siteConfig = {
         name: "Discord Bot Template",
         technology: ["Discord.js v14", "JavaScript"],
         description:
-          "A powerful starting point for creating a Discord bot that utilizes modern slash commands and offers features such as ChatGPT, music player and more.",
+          "A starting point for a Discord bot with slash commands, a ChatGPT chat, a music player, and a tic-tac-toe game.",
         github: "https://github.com/OnCloud125252/Discord-Bot-Template",
         status: "done",
       },
