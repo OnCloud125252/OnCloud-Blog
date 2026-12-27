@@ -64,7 +64,8 @@ export default function PrivacyPage() {
           When you sign in with Google, Google sends your name, your email
           address, your profile picture, and your Google account ID. My projects
           ask only for the openid, email, and profile scopes, unless the Google
-          consent screen shows more.
+          consent screen shows more. My projects do not keep your profile
+          picture.
         </p>
         <p>
           A project that you sign in to stores your name, email address, Google
