@@ -212,6 +212,12 @@ export const siteConfig = {
     description: "Topic I've written about",
   },
 
+  privacy: {
+    title: "Privacy Policy",
+    description: "How my projects collect, use, and protect your data",
+    updated: "2026-12-28",
+  },
+
   about: {
     title: "About Me",
     description: "Who I am and what I work on",
