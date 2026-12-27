@@ -4,8 +4,8 @@ import { siteConfig } from "@/config/site";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: siteConfig.homelabPrivacy.title,
-  description: siteConfig.homelabPrivacy.description,
+  title: siteConfig.privacy.title,
+  description: siteConfig.privacy.description,
 };
 
 const contactHref = siteConfig.links.email;
@@ -32,8 +32,8 @@ function Section({
   );
 }
 
-export default function HomelabPrivacyPage() {
-  const { title, updated } = siteConfig.homelabPrivacy;
+export default function PrivacyPage() {
+  const { title, updated } = siteConfig.privacy;
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
@@ -46,88 +46,86 @@ export default function HomelabPrivacyPage() {
         </p>
       </header>
 
-      <Section heading="What HomeLab is">
+      <Section heading="What this policy covers">
         <p>
-          HomeLab is a set of self-hosted services that {siteConfig.about.name}{" "}
-          runs for himself and a small number of invited people. Today only
-          Grafana (grafana.on-cloud.tw) uses Sign in with Google.
+          This policy covers the websites, apps, and services that I,{" "}
+          {siteConfig.about.name}, build and run as personal projects. This
+          includes this website and my self-hosted HomeLab services, such as
+          Grafana.
         </p>
         <p>
-          HomeLab uses Sign in with Google only to check who you are. Public
-          sign-up is not available. Only accounts that the owner added by hand
-          can sign in.
+          When a project has its own privacy policy, that policy applies to that
+          project.
         </p>
       </Section>
 
-      <Section heading="Data that HomeLab receives and keeps">
+      <Section heading="Data that my projects collect">
         <p>
           When you sign in with Google, Google sends your name, your email
-          address, your profile picture, and your Google account ID. HomeLab
-          asks only for the openid, email, and profile scopes.
+          address, your profile picture, and your Google account ID. My projects
+          ask only for the openid, email, and profile scopes, unless the Google
+          consent screen shows more.
         </p>
         <p>
-          HomeLab does not ask for access to Gmail, Google Drive, Google
-          Contacts, or any other Google data.
+          A project that you sign in to stores your name, email address, Google
+          account ID, and the time of your last sign-in. It can also store the
+          access token and the refresh token from Google, so that your session
+          stays valid.
         </p>
         <p>
-          Grafana stores your name, email address, Google account ID, and the
-          time of your last sign-in. It also stores the access token and the
-          refresh token from Google, so that your session stays valid.
+          My servers keep logs with your IP address, your browser type, and the
+          pages that you request.
         </p>
         <p>
-          The servers keep logs with your IP address and the pages that you
-          request.
+          This website collects anonymous performance data with Vercel Speed
+          Insights. This data does not identify you.
         </p>
       </Section>
 
-      <Section heading="How HomeLab uses the data">
+      <Section heading="How I use the data">
         <p>
-          HomeLab uses the data to match your Google account to your HomeLab
-          account, to sign you in, and to show your name in the service.
+          I use the data to sign you in, to show your name in the project, and
+          to give you the features that you ask for.
         </p>
         <p>
-          Server logs are used to operate the services, find faults, and stop
-          abuse.
+          I use server logs and performance data to operate the projects, find
+          faults, and stop abuse.
         </p>
-        <p>
-          HomeLab does not sell the data and does not use it for ads or
-          analytics.
-        </p>
+        <p>I do not sell the data, and I do not use it for ads.</p>
       </Section>
 
       <Section heading="Where the data is kept and who can see it">
         <p>
-          The data is stored on servers that the owner operates in Taiwan. Only
-          the owner has administrator access to these servers.
+          The data is stored on servers that I operate in Taiwan, or with the
+          hosting providers that run a project, such as Vercel and Cloudflare.
+          Only I have administrator access to my servers.
         </p>
         <p>
-          Traffic to the services passes through Cloudflare, which protects the
-          servers from attacks. Cloudflare sees your IP address and your
-          requests. HomeLab does not share the data with anyone else, unless the
-          law requires it.
+          These providers process the data only to run and protect the projects.
+          I do not share the data with anyone else, unless the law requires it.
         </p>
       </Section>
 
       <Section heading="How the data is protected">
         <p>
-          All traffic uses HTTPS. Only accounts that the owner added can sign
-          in. Secrets such as the Google client secret are kept outside the
-          source code.
+          All traffic uses HTTPS. Projects with sign-in let only the accounts
+          that I allow sign in. Secrets, such as OAuth client secrets, are kept
+          outside the source code.
         </p>
       </Section>
 
       <Section heading="How long the data is kept">
         <p>
-          The owner deletes your account data when your access ends, or when you
-          ask for deletion. There are no backup copies, so deleted data is gone
+          I delete your account data when your access ends, or when you ask for
+          deletion. Some projects keep no backup copies, so deleted data is gone
           at once.
         </p>
-        <p>Server logs are rotated by size, and old logs are deleted.</p>
+        <p>Server logs are rotated, and old logs are deleted.</p>
       </Section>
 
       <Section heading="Your choices">
         <p>
-          You can remove the access of HomeLab to your Google account at any
+          You can remove the access of a project to your Google account at any
           time at{" "}
           <a
             href="https://myaccount.google.com/connections"
@@ -147,7 +145,7 @@ export default function HomelabPrivacyPage() {
 
       <Section heading="Google API Services User Data Policy">
         <p>
-          HomeLab's use and transfer of information received from Google APIs
+          My projects' use and transfer of information received from Google APIs
           adheres to the{" "}
           <a
             href="https://developers.google.com/terms/api-services-user-data-policy"
