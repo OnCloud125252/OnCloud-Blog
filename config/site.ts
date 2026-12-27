@@ -216,7 +216,7 @@ export const siteConfig = {
     title: "HomeLab Privacy Policy",
     description:
       "How the HomeLab services use the data from Sign in with Google",
-    updated: "December 28, 2026",
+    updated: "2026-12-28",
   },
 
   about: {
